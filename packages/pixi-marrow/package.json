@@ -1,7 +1,7 @@
 {
   "name": "pixi-marrow",
   "version": "0.4.0",
-  "description": "A fast Spine runtime for PixiJS v8 with its own pose core. Plays Spine 4.1, 4.2 and 4.3 skeletons on WebGL2, WebGPU and WebGL1.",
+  "description": "A fast Spine runtime for PixiJS v8 with its own pose core. Plays Spine 4.1, 4.2 and 4.3 skeletons on WebGL2, WebGPU, WebGL1 and Canvas.",
   "license": "LicenseRef-LICENSE",
   "type": "module",
   "sideEffects": false,
@@ -42,6 +42,9 @@
   "bin": {
     "pixi-marrow": "bin/pixi-marrow.mjs"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "files": [
     "dist",
     "bin",
@@ -65,24 +68,24 @@
     "postpack": "node ../../scripts/stage-package-files.mjs --clean"
   },
   "peerDependencies": {
-    "pixi.js": "^8.23.0",
-    "pixi-silk": "^1.0.1"
+    "pixi-silk": "^1.0.1",
+    "pixi.js": "^8.23.0"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@types/node": "^24.0.0",
-    "@vitest/coverage-v8": "^5.1.0",
-    "pixi-silk": "^1.0.2",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "pixi-silk": "^1.6.0",
     "pixi.js": "^8.23.0",
-    "publint": "^0.3.24",
-    "spine-core-4.1": "npm:@esotericsoftware/spine-core@4.1.55",
-    "spine-core-4.2": "npm:@esotericsoftware/spine-core@4.2.120",
-    "spine-core-4.3": "npm:@esotericsoftware/spine-core@4.3.13",
-    "spine-pixi-4.2": "npm:@esotericsoftware/spine-pixi-v8@4.2.120",
-    "spine-pixi-4.3": "npm:@esotericsoftware/spine-pixi-v8@4.3.13",
-    "tsdown": "^0.23.7",
+    "publint": "^0.3.25",
+    "spine-core-4.1": "npm:@esotericsoftware/spine-core@4.1.56",
+    "spine-core-4.2": "npm:@esotericsoftware/spine-core@4.2.121",
+    "spine-core-4.3": "npm:@esotericsoftware/spine-core@4.3.14",
+    "spine-pixi-4.2": "npm:@esotericsoftware/spine-pixi-v8@4.2.121",
+    "spine-pixi-4.3": "npm:@esotericsoftware/spine-pixi-v8@4.3.14",
+    "tsdown": "^0.23.10",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "author": "schmooky",
   "homepage": "https://pixi-marrow.schmooky.dev",
