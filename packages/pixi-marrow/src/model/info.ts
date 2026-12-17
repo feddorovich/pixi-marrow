@@ -1,3 +1,4 @@
+import { MarrowError } from '../base/errors';
 import type { SpineVersion } from '../base/version';
 import type { AttachmentData } from './attachments';
 import type { ConstraintData } from './constraints';
@@ -38,6 +39,7 @@ export type AnimationFeature =
 
 /** One event key of an animation. */
 export interface AnimationEventInfo {
+    /** The name of the event, as in {@link SkeletonInfo.events}. */
     name: string;
     /** Seconds from the start of the animation. */
     time: number;
@@ -108,7 +110,15 @@ function animationFeatures(timelines: readonly TimelineData[]): AnimationFeature
 
 function animationEvents(timelines: readonly TimelineData[], events: readonly EventData[]): AnimationEventInfo[] {
     return timelines.flatMap((timeline) =>
-        (timeline.events ?? []).map((key) => ({ name: events[key.event]?.name ?? '', time: key.time })),
+        (timeline.events ?? []).map((key) => {
+            const event = events[key.event];
+
+            if (event === undefined) {
+                throw new MarrowError('invalid-data', `No event ${key.event}.`, { fix: 'Use importSkeleton.' });
+            }
+
+            return { name: event.name, time: key.time };
+        }),
     );
 }
 

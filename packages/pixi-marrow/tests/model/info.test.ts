@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MarrowError } from '../../src/base/errors';
 import type { MeshAttachmentData, RegionAttachmentData } from '../../src/model/attachments';
 import { describeSkeleton } from '../../src/model/info';
 import type { SkeletonModel } from '../../src/model/model';
@@ -355,5 +356,19 @@ describe('describeSkeleton', () => {
             { name: 'idle', events: [] },
         ]);
         expect(JSON.parse(JSON.stringify(info))).toEqual(info);
+    });
+
+    it('throws for an event key that points past the events of the skeleton', () => {
+        const stray: TimelineData = {
+            kind: 'event',
+            target: -1,
+            frames: Float32Array.of(0.25),
+            curves: null,
+            events: [{ time: 0.25, event: 3, int: 0, float: 0, string: '', volume: 1, balance: 0 }],
+        };
+        const broken = model({ animations: [{ name: 'in', duration: 1, timelines: [stray] }] });
+
+        expect(() => describeSkeleton(broken)).toThrow(MarrowError);
+        expect(() => describeSkeleton(broken)).toThrow(/event 3/);
     });
 });

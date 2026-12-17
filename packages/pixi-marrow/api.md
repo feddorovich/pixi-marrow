@@ -984,11 +984,14 @@ export interface CliHost {
   version?: string;
 }
 export declare function decodePng(bytes: Uint8Array, name?: string, maxPixels?: number): Promise<PngImage>;
-export declare function generateNames(info: SkeletonInfo, options: NamesOptions): string;
+export declare function generateNames(info: NamesSource, options: NamesOptions): string;
 export interface NamesOptions {
   typeName: string;
   source?: string;
 }
+export type NamesSource = Pick<SkeletonInfo, "editorVersion" | "skins" | "bones" | "slots" | "events"> & {
+  animations: readonly Pick<AnimationInfo, "name">[];
+};
 export interface OutlinesOptions {
   margin?: number;
   maxVertices?: number;
