@@ -13,8 +13,8 @@ const info: SkeletonInfo = {
     events: [],
     constraints: [],
     animations: [
-        { name: 'idle', duration: 1, timelines: 1, features: [] },
-        { name: 'run', duration: 1, timelines: 1, features: [] },
+        { name: 'idle', duration: 1, timelines: 1, features: [], events: [] },
+        { name: 'run', duration: 1, timelines: 1, features: [], events: [] },
     ],
     counts: {
         bones: 2,
@@ -104,7 +104,7 @@ describe('generateNames with hostile text', () => {
         slots: hostile,
         skins: hostile,
         events: hostile,
-        animations: hostile.map((name) => ({ name, duration: 1, timelines: 1, features: [] })),
+        animations: hostile.map((name) => ({ name, duration: 1, timelines: 1, features: [], events: [] })),
     };
     const source = generateNames(hostileInfo, { typeName: 'Names', source: `art/a\n${PWN}//${LS}${PWN} */.json` });
     const lines = source.split('\n');

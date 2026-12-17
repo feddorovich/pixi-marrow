@@ -1,7 +1,7 @@
 import type { SpineVersion } from '../base/version';
 import type { AttachmentData } from './attachments';
 import type { ConstraintData } from './constraints';
-import { BLEND_MODES, type SkeletonModel } from './model';
+import { BLEND_MODES, type EventData, type SkeletonModel } from './model';
 import type { TimelineData, TimelineKind } from './timelines';
 
 /** Something a skeleton uses that costs time or memory, or that limits how it can be optimized. */
@@ -36,6 +36,13 @@ export type AnimationFeature =
     | 'constraints'
     | 'physics';
 
+/** One event key of an animation. */
+export interface AnimationEventInfo {
+    name: string;
+    /** Seconds from the start of the animation. */
+    time: number;
+}
+
 /** What one animation is made of. */
 export interface AnimationInfo {
     name: string;
@@ -44,6 +51,8 @@ export interface AnimationInfo {
     timelines: number;
     /** What the animation keys, in the order of {@link AnimationFeature}. */
     features: AnimationFeature[];
+    /** The event keys, in the order of the file. Empty when the animation keys no event. */
+    events: AnimationEventInfo[];
 }
 
 /** Numbers that drive the cost of a skeleton. */
@@ -94,6 +103,12 @@ const ANIMATION_FEATURES: readonly [AnimationFeature, (kind: TimelineKind) => bo
 function animationFeatures(timelines: readonly TimelineData[]): AnimationFeature[] {
     return ANIMATION_FEATURES.filter(([, matches]) => timelines.some((timeline) => matches(timeline.kind))).map(
         ([feature]) => feature,
+    );
+}
+
+function animationEvents(timelines: readonly TimelineData[], events: readonly EventData[]): AnimationEventInfo[] {
+    return timelines.flatMap((timeline) =>
+        (timeline.events ?? []).map((key) => ({ name: events[key.event]?.name ?? '', time: key.time })),
     );
 }
 
@@ -177,6 +192,7 @@ export function describeSkeleton(model: SkeletonModel): SkeletonInfo {
             duration: animation.duration,
             timelines: animation.timelines.length,
             features: animationFeatures(animation.timelines),
+            events: animationEvents(animation.timelines, model.events),
         })),
         counts: {
             bones: model.bones.count,

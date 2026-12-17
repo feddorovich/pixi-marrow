@@ -457,12 +457,17 @@ export interface AnimationData {
   duration: number;
   timelines: TimelineData[];
 }
+export interface AnimationEventInfo {
+  name: string;
+  time: number;
+}
 export type AnimationFeature = "bones" | "colors" | "attachments" | "deform" | "sequences" | "drawOrder" | "events" | "inherit" | "constraints" | "physics";
 export interface AnimationInfo {
   name: string;
   duration: number;
   timelines: number;
   features: AnimationFeature[];
+  events: AnimationEventInfo[];
 }
 export declare const ATLAS_FILTERS: readonly AtlasFilter[];
 export declare const ATLAS_REGION_STRIDE = 11;
